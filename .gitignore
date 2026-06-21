@@ -2,4 +2,7 @@ node_modules/
 dist/
 .env
 .wrangler/
+data/*.json
+data/_import.sql
 *.log
+.DS_Store

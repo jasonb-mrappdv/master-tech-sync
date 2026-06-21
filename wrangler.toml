@@ -1,0 +1,27 @@
+name = "master-tech-sync"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "master-tech-sync"
+database_id = ""  # Fill after `wrangler d1 create master-tech-sync`
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "master-tech-sync-files"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = ""  # Fill after `wrangler kv:namespace create SESSIONS`
+
+[vars]
+APP_ENV = "production"
+PUBLIC_BUCKET_URL = "https://REPLACE_ME.r2.dev"
+
+# Secrets (set with `wrangler pages secret put NAME`):
+#   JWT_SECRET     — long random string for signing session JWTs
+#   RESEND_API_KEY — API key from resend.com (if email is needed)
+#   RESEND_FROM    — verified "from" address
